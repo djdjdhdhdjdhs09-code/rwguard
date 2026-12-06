@@ -1,0 +1,16 @@
+name: RWGuard
+main: rw.guard.RWGuard
+version: 1.0
+api-version: '1.21.11'
+description: "Blocks reach/hitbox and auto stun-slam hack mods"
+commands:
+  rwguard:
+    description: RWGuard commands
+    usage: /rwguard reload
+permissions:
+  rwguard.admin:
+    description: Use /rwguard and see alerts
+    default: op
+  rwguard.bypass:
+    description: Not checked by the guard
+    default: false
