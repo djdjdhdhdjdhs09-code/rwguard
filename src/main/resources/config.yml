@@ -1,0 +1,24 @@
+# RWGuard - blocks hack mods on the server side (the server cannot see mods, it checks what they DO).
+
+alerts: true          # tell online admins when someone is blocked
+log: true             # write to the console
+
+# Extended hitbox / reach: a hit only counts if it is really on the target's body.
+hitbox:
+  enabled: true
+  reach: 3.0              # normal survival reach in blocks
+  creative-reach: 5.0
+  tolerance: 0.1          # very strict (small = hitbox exactly as it is)
+  ping-factor: 2.0        # small extra space for high ping players
+
+# Auto stun slam: after an axe hit, a mace hit is blocked until this much time passed.
+stun-slam:
+  enabled: true
+  min-swap-ms: 700        # bigger = slower stun slam is forced (mod stops working)
+
+# No kick. Hits are only cancelled.
+punish:
+  violations: 8
+  within-seconds: 60
+  kick: false
+  kick-message: "Hack mod detected."
