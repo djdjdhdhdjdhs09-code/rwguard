@@ -3,22 +3,42 @@
 alerts: true          # tell online admins when someone is blocked
 log: true             # write to the console
 
-# Extended hitbox / reach: a hit only counts if it is really on the target's body.
+# Extended hitbox / reach: the hit must really be on the target's body.
 hitbox:
   enabled: true
   reach: 3.0              # normal survival reach in blocks
   creative-reach: 5.0
-  tolerance: 0.1          # very strict (small = hitbox exactly as it is)
-  ping-factor: 2.0        # small extra space for high ping players
+  tolerance: 0.1          # very strict hitbox
+  ping-factor: 2.0        # blocks of extra space per second of ping
 
-# Auto stun slam: after an axe hit, a mace hit is blocked until this much time passed.
+# Auto stun slam: hit with an axe, then a mace almost at once.
 stun-slam:
   enabled: true
-  min-swap-ms: 700        # bigger = slower stun slam is forced (mod stops working)
+  min-swap-ms: 700        # a human needs more than this to change weapon and hit again
 
-# No kick. Hits are only cancelled.
+# Action after many blocked hits
 punish:
   violations: 8
   within-seconds: 60
   kick: false
   kick-message: "Hack mod detected."
+
+# Fly hack: hovering in the air with nothing under the feet (survival only).
+fly:
+  enabled: true
+  max-hover-moves: 25     # moves in a row without falling. Bigger = safer for lag
+
+# Too many hits per second (kill aura / auto clicker).
+fast-click:
+  max-hits-per-second: 12
+
+# Breaking too many blocks per second (nuker / fast break).
+nuker:
+  max-blocks-per-second: 14
+
+# Too-fast actions are cancelled (stops most item duplication tricks).
+spam:
+  enabled: true
+  max-clicks-per-second: 30
+  max-opens-per-second: 6
+  max-drops-per-second: 12
