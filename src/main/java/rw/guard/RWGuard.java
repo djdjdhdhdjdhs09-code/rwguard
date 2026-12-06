@@ -31,6 +31,8 @@ public final class RWGuard extends JavaPlugin implements Listener {
     public void onEnable() {
         saveDefaultConfig();
         getServer().getPluginManager().registerEvents(this, this);
+        getServer().getPluginManager().registerEvents(new Spam(this), this);
+        getServer().getPluginManager().registerEvents(new Checks(this), this);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -68,7 +70,7 @@ public final class RWGuard extends JavaPlugin implements Listener {
         return r == null;
     }
 
-    private void flag(Player p, String what) {
+    void flag(Player p, String what) {
         long now = System.currentTimeMillis();
         long win = getConfig().getLong("punish.within-seconds", 60) * 1000L;
         ArrayDeque<Long> q = blocked.computeIfAbsent(p.getUniqueId(), k -> new ArrayDeque<>());
@@ -99,4 +101,4 @@ public final class RWGuard extends JavaPlugin implements Listener {
         s.sendMessage(Component.text("[RWGuard] Config reloaded.", NamedTextColor.GREEN));
         return true;
     }
-                                    }
+}
